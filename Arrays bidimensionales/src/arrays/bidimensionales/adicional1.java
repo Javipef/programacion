@@ -1,9 +1,13 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
 package arrays.bidimensionales;
 import java.util.Scanner;
 import java.util.Random;
 /**
  *
- * @author javi
+ * @author Usuario
  */
 public class adicional1 {
 
@@ -11,53 +15,78 @@ public class adicional1 {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-    Scanner s = new Scanner(System.in);
-    Random r = new Random();
-    
-    int m = 0;
-    double ventas[][] = new double[5][7];
-    
-    
-    //pido datos
-    for(int fila = 0;fila < 4;fila++){
-    for(int columna = 0; columna < 6;columna++){
-        /*System.out.println("Introduce los datos");
-        ventas[fila][columna] = s.nextInt();*/
-        ventas[fila][columna] = r.nextInt(0,1000);
+       Scanner s = new Scanner(System.in);
+       Random r = new Random();
+       
+       double ventas[][] = new double[4][6];
+       double seccion[] = new double[4];
+       double mes[] = new double[6];
+       double mayorS = 0;
+       double menorM = 0;
+       double media = 0;
+       
+       //creo la tabla ventas
+       for(int fila = 0; fila < 4; fila++){
+           for (int columna = 0; columna < 6; columna++) {
+               ventas[fila][columna] = r.nextInt(0,100);
+           }
+       }
+       
+      //suma por secciones(filas)
+      for(int fila = 0; fila < 4;fila++){
+          for (int columna = 0; columna < 6; columna++) {
+              seccion[fila] += ventas[fila][columna];
         }
-    }
-    //suma por seccion(fila)
-    for(int fila = 0;fila < 5;fila++){
-        for(int columna = 0;columna < 6;columna++){
-        ventas[4][columna] += ventas[fila][columna];
+      }
+      
+      //suma por meses(columnas)
+      for(int fila = 0; fila < 4;fila++){
+          for (int columna = 0; columna < 6; columna++) {
+              mes[columna] += ventas[fila][columna];
+        }
+      }
+      
+      //seccion mayor
+      mayorS = seccion[0];
+      for(int fila = 1; fila < 4; fila++){
+          if(seccion[fila] > mayorS){
+              mayorS = seccion[fila];
+          }
+      }
+      
+      //Mes menor
+      menorM = mes[0];
+      for(int columna = 0; columna < 6;columna++){
+          if(mes[columna] < menorM){
+              menorM = mes[columna];
+          }
+      }
+      //Media  
+      for (int fila = 0; fila < 4; fila++) {
+            for (int columna = 0; columna < 6; columna++) {
+                media += ventas[fila][columna];
             }
-    }
-    
-    //suma por mes(columna)
-    for(int fila = 0;fila < 4;fila++){
-        for(int columna = 0;columna < 7;columna++){
-        ventas[fila][6] += ventas[fila][columna];
-            }
-    }
-    
-    //muestro ventas
-    for(int fila = 0;fila < 5;fila++){
+        }
+            media = media / 24;
+
+      
+      //Mostrar
+      for(int fila = 0; fila < 4; fila++){
+           for (int columna = 0; columna < 6; columna++) {
+               System.out.print(ventas[fila][columna] + "\t");
+           }
+           System.out.println("Seccion " + seccion[fila]);
+       }
+      
+      for (int columna = 0; columna < 6; columna++) {
+          System.out.print(mes[columna] + "\t");
+      }
         System.out.println("");
-    for(int columna = 0; columna < 7;columna++){
-        System.out.print(ventas[fila][columna] + "\t");
-        }
+        System.out.println("");
+        System.out.println("La sección con mayor venta total es de " + mayorS);
+        System.out.println("El mes con menor venta total es de " + menorM);
+        System.out.println("La media total es de " + media);
+      
     }
     
-    //Calcula y muestra la seccion con mayor venta total
-    for(int fila = 0;fila < 5;fila++){
-        for(int columna = 0;columna < 6;columna++){
-            if(ventas[4][columna] > ventas[4][columna])
-                m = (int) ventas[4][columna];
-            }
-    }
-    if(m > 0){
-        System.out.println(m);
-    }
-    
-    }
 }
